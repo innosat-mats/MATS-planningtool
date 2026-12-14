@@ -9,7 +9,7 @@ import os
 import pandas as pd
 import ast
 
-os.chdir("/home/julie/nadir/MATS-planningtool/")
+os.chdir("/home/julie/MATS/MATS-planningtool/")
 
 def get_MATS_tle():
     query = 'https://celestrak.org/NORAD/elements/gp.php?CATNR=54227&FORMAT=tle'
@@ -1299,7 +1299,7 @@ def read_snaptimes(filename):
 #generate_operational_mode(DT.datetime(2026,7,26,0,0),24,'1109',name='CROPFN',yaw=True,iterate=0,tle = tle)
 #generate_operational_mode(DT.datetime(2026,7,27,0,0),24,'1109',name='CROPFN',yaw=True,iterate=0,tle = tle)
 #generate_operational_mode(DT.datetime(2026,7,28,0,0),24,'1109',name='CROPFN',yaw=True,iterate=0,tle = tle)
-#generate_overview("/home/julie/nadir/MATS-planningtool/data/Operational_dump/")
+#generate_overview("/home/julie/MATS/MATS-planningtool/data/Operational_dump/")
 
 #generate_operational_mode(DT.datetime(2026,7,29,0,0),24,'1109',name='CROPFN',yaw=True,iterate=0,tle = tle)
 #generate_operational_mode(DT.datetime(2026,7,30,0,0),24,'1109',name='CROPFN',yaw=True,iterate=0,tle = tle)
@@ -1495,14 +1495,22 @@ def read_snaptimes(filename):
 #generate_operational_mode(DT.datetime(2026,12,8,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
 #generate_operational_mode(DT.datetime(2026,12,9,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
 
+#generate_operational_mode(DT.datetime(2026,12,10,5,0),15,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+#generate_operational_mode(DT.datetime(2026,12,11,5,0),15,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+#generate_operational_mode(DT.datetime(2026,12,12,5,0),15,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+#generate_operational_mode(DT.datetime(2026,12,13,5,0),15,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+#generate_operational_mode(DT.datetime(2026,12,14,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+#generate_operational_mode(DT.datetime(2026,12,15,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+#generate_operational_mode(DT.datetime(2026,12,16,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+
 tle = get_MATS_tle()
 
-generate_operational_mode(DT.datetime(2026,12,10,5,0),15,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
-generate_operational_mode(DT.datetime(2026,12,11,5,0),15,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
-generate_operational_mode(DT.datetime(2026,12,12,5,0),15,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
-generate_operational_mode(DT.datetime(2026,12,13,5,0),15,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
-generate_operational_mode(DT.datetime(2026,12,14,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
-generate_operational_mode(DT.datetime(2026,12,15,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
-generate_operational_mode(DT.datetime(2026,12,16,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+generate_operational_mode(DT.datetime(2026,12,17,6,0),12,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+generate_operational_mode(DT.datetime(2026,12,18,6,0),12,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+generate_operational_mode(DT.datetime(2026,12,19,6,0),12,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+generate_operational_mode(DT.datetime(2026,12,20,6,0),12,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+generate_operational_mode(DT.datetime(2026,12,21,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+generate_operational_mode(DT.datetime(2026,12,22,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
+generate_operational_mode(DT.datetime(2026,12,23,0,0),24,'1109',name='CROPFS',yaw=True,iterate=0,tle = tle)
 
-generate_overview("/home/julie/nadir/MATS-planningtool/data/Operational_dump/")  
+generate_overview("/home/julie/MATS/MATS-planningtool/data/Operational_dump/")  
