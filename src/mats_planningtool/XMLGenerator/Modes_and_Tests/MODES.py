@@ -926,7 +926,7 @@ def Mode110(root, date, duration, relativeTime, Timeline_settings, configFile, M
 
 def Mode12X(
     root, date, duration, relativeTime, Timeline_settings, configFile, Mode_settings, CCD_settings,
-        dark_settings=None,
+        dark_settings=None, star_info="",
 ):
     """Subfunction of Mode12X, where X is 0,1,2,3....
 
@@ -941,8 +941,7 @@ def Mode12X(
 
     Mode_name = sys._getframe(1).f_code.co_name.replace("", "")
     comment = Mode_name + " starting date: " + str(date) + ", " + str(Mode_settings)
-    star_name = ""
-    comment = comment + ", " + star_name
+    comment = comment + ", " + star_info
 
     freeze_start_utc = ephem.Date(date + ephem.second * Mode_settings["freeze_start"])
 
@@ -989,7 +988,7 @@ def Mode12X(
 ################################################################################################
 
 
-def Mode120(root, date, duration, relativeTime, Timeline_settings, configFile, Mode_settings={}):
+def Mode120(root, date, duration, relativeTime, Timeline_settings, configFile, Mode_settings={}, star_info=""):
     """Mode120
 
     **Macro**: Snapshot_Inertial_macro. \n
@@ -1023,7 +1022,8 @@ def Mode120(root, date, duration, relativeTime, Timeline_settings, configFile, M
         configFile=configFile,
         Mode_settings=Mode_settings,
         CCD_settings=CCD_settings,
-        dark_settings=dark_settings
+        dark_settings=dark_settings,
+        star_info=star_info,
     )
 
 

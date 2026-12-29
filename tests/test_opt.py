@@ -9,6 +9,8 @@ Main test script showcasing how to use the main parts of OPT.
 
 from mats_planningtool import configFile as configFile
 import filecmp
+import json
+import xml.etree.ElementTree as ET
 import pickle
 from deepdiff import DeepDiff
 
@@ -67,6 +69,35 @@ def test_xml_gen():
     #                         pass
     #                     else:
     #                         assert False
+
+def test_mode120_star_comment(tmp_path):
+    timeline = "data/Science_Mode_Timeline_3040_23042023092612STARALL.json"
+    with open(timeline) as f:
+        entries = json.load(f)
+    mode120 = next(entry for entry in entries if entry[0] == "Mode120")
+    star_info = mode120[4]
+
+    def generate(path):
+        config = configFile.configFile("data/config_file_original.json")
+        config.output_dir = str(tmp_path)
+        return ET.parse(config.XML_gen(str(path)))
+
+    xml = generate(timeline)
+    commands = xml.find("listOfCommands")
+    comments = [node for node in commands.iter("comment")
+                if node.text and node.text.startswith("Mode120")]
+    assert comments
+    for node in comments:
+        assert star_info in node.text
+        node.text = node.text.replace(star_info, "")
+
+    # Older timelines may contain only the mode, start, end and settings.
+    mode120.pop()
+    legacy = tmp_path / "legacy.json"
+    legacy.write_text(json.dumps(entries))
+    previous = generate(legacy)
+    assert ET.tostring(commands) == ET.tostring(previous.find("listOfCommands"))
+
 
 def test_timeline_pluto_script():
 

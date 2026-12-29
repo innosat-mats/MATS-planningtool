@@ -155,7 +155,8 @@ def XML_generator(configFile, SCIMOD_Path):
 
         Logger.debug('Call XML_generator_select')
         XML_generator_select(root=root, duration=mode_duration, relativeTime=relativeTime,
-                             name=Entry_Name, date=ephem.Date(StartDate), Settings=Settings, Timeline_settings=Timeline_settings, configFile=configFile)
+                             name=Entry_Name, date=ephem.Date(StartDate), Settings=Settings, Timeline_settings=Timeline_settings,
+                             configFile=configFile, mode_comment=SCIMOD[x][4] if len(SCIMOD[x]) > 4 else "")
 
     ### Rewrite path string to allow it to be in the name of the generated XML command file ###
     SCIMOD_Path = SCIMOD_Path.replace('\\', '_')
@@ -252,7 +253,7 @@ def XML_Initial_Basis_Creator(timeline_start, timeline_duration, SCIMOD_Path, co
 
 ####################### Mode selecter ###################################
 
-def XML_generator_select(name, root, date, duration, relativeTime, Settings, Timeline_settings, configFile):
+def XML_generator_select(name, root, date, duration, relativeTime, Settings, Timeline_settings, configFile, mode_comment=""):
     '''Subfunction, Selects corresponding mode, test or CMD function in the package *Modes_and_Tests* from the variable *name*.
 
     Calls for any function named *X* in the modules *MODES*, *SeparateCmds*, and *Tests*, where X is the string in the input *name*.
@@ -263,6 +264,7 @@ def XML_generator_select(name, root, date, duration, relativeTime, Settings, Tim
         date (ephem.Date): Starting date of the Mode. On the form of the ephem.Date class.
         duration (int): The duration of the mode [s] as an integer class.
         relativeTime (int): The starting time of the mode with regard to the start of the timeline [s] as an integer class
+        mode_comment (str): Optional comment from the Science Mode Timeline.
         Settings (dict): Dictionary containing the settings of the Mode, CMD, or Test given in the Science_Mode_Timeline. 
         Timeline_settings (dict): Dictionary containing the settings of the Timeline given in the *Science_Mode_Timeline*. If no Timeline settings were present in the Science Mode Timeline, they were instead taken from the *Configuration File*.
 
@@ -283,7 +285,10 @@ def XML_generator_select(name, root, date, duration, relativeTime, Settings, Tim
                 raise AttributeError
 
     "Check if any settings were given in the Science Mode Timeline"
-    if(len(Settings.keys()) == 0):
+    if name == "Mode120" and isinstance(mode_comment, str) and mode_comment.startswith("Star name:"):
+        Mode_Test_SeparateCmd_func(root, date, duration, relativeTime,
+                                   Timeline_settings, configFile, Settings, star_info=mode_comment)
+    elif(len(Settings.keys()) == 0):
         Mode_Test_SeparateCmd_func(
             root, date, duration, relativeTime, Timeline_settings, configFile)
     else:
